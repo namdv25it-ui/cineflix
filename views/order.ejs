@@ -1,0 +1,43 @@
+<%- include('partials/head') %>
+<% const labels = { momo: 'Ví MoMo', bank: 'Chuyển khoản ngân hàng', card: 'Thẻ ATM / Visa' }; %>
+<div class="px-3 sm:px-4 lg:px-12 fade-in" id="orderPage" data-code="<%= order.code %>">
+    <div class="max-w-2xl mx-auto">
+        <a href="/account" class="text-slate-300 hover:text-white text-sm font-semibold"><i class="fa-solid fa-arrow-left mr-2"></i>Tài khoản của tôi</a>
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 mt-5 flex flex-col gap-5">
+            <div class="flex items-start justify-between gap-3">
+                <div><p class="text-xs text-slate-400 uppercase font-semibold">Đơn hàng</p><h1 class="text-xl sm:text-2xl font-extrabold text-white font-mono"><%= order.code %></h1></div>
+                <%- include('admin/_status', { s: order.status }) %>
+            </div>
+
+            <dl class="grid grid-cols-2 gap-y-3 text-sm">
+                <dt class="text-slate-400">Gói</dt><dd class="text-white font-semibold text-right"><%= order.plan_name %></dd>
+                <dt class="text-slate-400">Phương thức</dt><dd class="text-white text-right"><%= labels[order.method] %></dd>
+                <% if (order.coupon_code) { %><dt class="text-slate-400">Mã giảm giá</dt><dd class="text-emerald-400 text-right"><%= order.coupon_code %> (-<%= money(order.discount) %>)</dd><% } %>
+                <dt class="text-slate-400">Ngày tạo</dt><dd class="text-white text-right"><%= order.created_text %></dd>
+                <% if (order.status === 'paid') { %>
+                <dt class="text-slate-400">Thanh toán lúc</dt><dd class="text-white text-right"><%= order.paid_text %></dd>
+                <dt class="text-slate-400">VIP đến hết</dt><dd class="text-amber-400 font-bold text-right"><%= order.expires_text %></dd>
+                <% } %>
+                <dt class="text-white font-bold pt-3 border-t border-slate-700">Tổng thanh toán</dt><dd class="text-2xl font-extrabold text-white text-right pt-3 border-t border-slate-700"><%= money(order.amount) %></dd>
+            </dl>
+
+            <% if (order.status === 'pending' && order.user_id === user.id) { %>
+            <div class="rounded-2xl bg-dark-800/70 border border-slate-700 p-4 text-sm text-slate-300 flex flex-col gap-2">
+                <p class="font-semibold text-white"><i class="fa-solid fa-circle-info text-sky-400 mr-2"></i>Hướng dẫn thanh toán</p>
+                <% if (order.method === 'bank') { %><p>Chuyển <b class="text-white"><%= money(order.amount) %></b> tới <b>CineFlix Pro · STK 0123 456 789 · Ngân hàng Demo</b>, nội dung: <b class="font-mono text-white"><%= order.code %></b>.</p>
+                <% } else if (order.method === 'momo') { %><p>Mở MoMo, quét mã QR (mô phỏng) hoặc chuyển <b class="text-white"><%= money(order.amount) %></b> tới số <b>0900 000 000</b>, nội dung: <b class="font-mono text-white"><%= order.code %></b>.</p>
+                <% } else { %><p>Nhập thông tin thẻ tại cổng thanh toán (mô phỏng) để hoàn tất số tiền <b class="text-white"><%= money(order.amount) %></b>.</p><% } %>
+                <p class="text-xs text-slate-500">Đây là cổng thanh toán giả lập cho đồ án: bấm nút bên dưới để xác nhận như thể bạn đã thanh toán thành công.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="payNow" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-bold text-sm"><i class="fa-solid fa-lock mr-2"></i>Tôi đã thanh toán</button>
+                <button id="cancelOrder" class="px-6 py-3.5 rounded-xl bg-slate-800 text-slate-200 font-semibold text-sm hover:bg-slate-700">Hủy đơn</button>
+            </div>
+            <% } else if (order.status === 'paid') { %>
+            <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-4 text-sm text-emerald-300"><i class="fa-solid fa-circle-check mr-2"></i>Thanh toán thành công! Bạn đã có thể xem toàn bộ phim VIP.</div>
+            <a href="/movies?filter=vip" class="text-center py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-rose-500 text-white font-bold text-sm">Xem phim VIP ngay</a>
+            <% } %>
+        </div>
+    </div>
+</div>
+<%- include('partials/foot', { scripts: ['checkout'] }) %>

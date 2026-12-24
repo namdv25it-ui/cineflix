@@ -1,0 +1,68 @@
+</main>
+
+<!-- Modal đăng nhập / đăng ký -->
+<div id="authModal" class="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 backdrop-blur-md hidden p-4">
+    <div class="glass-panel p-6 sm:p-8 rounded-3xl w-full max-w-md relative border border-slate-700 shadow-2xl max-h-[95vh] overflow-y-auto">
+        <button id="authClose" class="absolute top-5 right-5 text-slate-400 hover:text-white" aria-label="Đóng"><i class="fa-solid fa-xmark text-xl"></i></button>
+        <h3 id="authTitle" class="text-2xl font-bold text-white mb-6">Đăng Nhập Tài Khoản</h3>
+        <form id="authForm" class="flex flex-col gap-4" novalidate>
+            <div id="nameRow" class="hidden">
+                <label class="text-xs font-semibold text-slate-300" for="authName">Họ và tên</label>
+                <input type="text" id="authName" name="name" class="input mt-1.5" placeholder="Nguyễn Văn A" maxlength="100">
+            </div>
+            <div>
+                <label class="text-xs font-semibold text-slate-300" for="authEmail">Email</label>
+                <input type="email" id="authEmail" name="email" class="input mt-1.5" placeholder="name@example.com" autocomplete="email" maxlength="190">
+            </div>
+            <div>
+                <label class="text-xs font-semibold text-slate-300" for="authPassword">Mật khẩu</label>
+                <input type="password" id="authPassword" name="password" class="input mt-1.5" placeholder="••••••••" maxlength="72">
+            </div>
+            <div id="confirmRow" class="hidden">
+                <label class="text-xs font-semibold text-slate-300" for="authConfirm">Nhập lại mật khẩu</label>
+                <input type="password" id="authConfirm" name="confirm" class="input mt-1.5" placeholder="••••••••" maxlength="72">
+            </div>
+            <button type="submit" id="authSubmit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-rose-500 text-white font-bold text-sm shadow-lg shadow-brand-500/30 hover:scale-[1.02] transition-all mt-2">Đăng Nhập</button>
+        </form>
+        <div class="mt-6 text-center text-sm text-slate-400">
+            <span id="authSwitchText">Chưa có tài khoản?</span>
+            <button id="authSwitch" class="text-brand-500 font-semibold ml-1 hover:underline">Đăng ký ngay</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="fixed bottom-6 right-6 z-[80] translate-y-24 opacity-0 transition-all duration-300 glass-panel px-6 py-4 rounded-2xl border border-brand-500/40 shadow-2xl flex items-center gap-3">
+    <i class="fa-solid fa-circle-check text-brand-500 text-lg"></i><span id="toastMsg" class="text-sm font-semibold text-white"></span>
+</div>
+
+<footer class="glass-panel border-t border-slate-800 mt-12 py-10 px-4 lg:px-12">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mb-8">
+        <div class="flex flex-col gap-3">
+            <span class="text-xl font-black tracking-wider text-white">CINEFLIX<span class="text-brand-500">PRO</span></span>
+            <p class="text-slate-400 text-sm leading-relaxed">Website xem phim trực tuyến với kho phim phong phú, cập nhật liên tục.</p>
+        </div>
+        <div>
+            <h4 class="text-white font-bold text-sm mb-3">Danh Mục</h4>
+            <ul class="flex flex-col gap-2 text-sm text-slate-400">
+                <li><a href="/movies" class="hover:text-brand-500">Tất cả phim</a></li>
+                <li><a href="/movies?filter=series" class="hover:text-brand-500">Phim bộ</a></li>
+                <li><a href="/movies?filter=anime" class="hover:text-brand-500">Anime</a></li>
+                <li><a href="/movies?filter=trending" class="hover:text-brand-500">Thịnh hành</a></li>
+                <li><a href="/movies?filter=vip" class="hover:text-brand-500">Phim VIP</a></li>
+                <li><a href="/pricing" class="hover:text-brand-500">Bảng giá gói VIP</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="text-white font-bold text-sm mb-3">Công nghệ</h4>
+            <p class="text-slate-400 text-sm">Node.js · Express · EJS · MySQL · jQuery · Tailwind CSS (mô hình MVC)</p>
+        </div>
+    </div>
+    <div class="max-w-7xl mx-auto border-t border-slate-800/80 pt-5 text-xs text-slate-500 text-center sm:text-left">&copy; 2026 CineFlix Pro. All rights reserved.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="/js/app.js"></script>
+<% if (typeof scripts !== 'undefined') scripts.forEach(function (s) { %><script src="/js/<%= s %>.js"></script>
+<% }) %>
+</body>
+</html>

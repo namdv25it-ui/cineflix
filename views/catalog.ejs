@@ -1,0 +1,31 @@
+<%- include('partials/head') %>
+<div class="px-3 sm:px-4 lg:px-12 fade-in">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 glass-panel p-5 sm:p-6 rounded-3xl">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-1"><%= heading %></h1>
+                <p class="text-slate-400 text-sm"><%= sub %></p>
+            </div>
+            <form id="filterForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3" data-base="<%= forceFav ? '/favorites' : '/movies' %>">
+                <input type="hidden" name="q" value="<%= filters.q %>">
+                <select name="category" class="input">
+                    <option value="all">Tất Cả Thể Loại</option>
+                    <% Movie.CATEGORIES.forEach(function (c) { %><option value="<%= c %>" <%= filters.category === c ? 'selected' : '' %>><%= Movie.CATEGORY_VI[c] %></option><% }) %>
+                </select>
+                <select name="type" class="input">
+                    <option value="">Tất Cả Loại Phim</option>
+                    <option value="movie" <%= filters.type === 'movie' ? 'selected' : '' %>>Phim Lẻ</option>
+                    <option value="series" <%= filters.type === 'series' ? 'selected' : '' %>>Phim Bộ</option>
+                    <option value="anime" <%= filters.type === 'anime' ? 'selected' : '' %>>Anime</option>
+                </select>
+                <select name="sort" class="input">
+                    <option value="popular" <%= filters.sort === 'popular' ? 'selected' : '' %>>Phổ Biến Nhất</option>
+                    <option value="rating" <%= filters.sort === 'rating' ? 'selected' : '' %>>Đánh Giá Cao</option>
+                    <option value="latest" <%= filters.sort === 'latest' ? 'selected' : '' %>>Mới Nhất</option>
+                </select>
+            </form>
+        </div>
+        <div id="gridWrap"><%- include('partials/movie-grid') %></div>
+    </div>
+</div>
+<%- include('partials/foot', { scripts: ['catalog'] }) %>

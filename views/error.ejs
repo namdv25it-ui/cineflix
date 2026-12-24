@@ -1,0 +1,7 @@
+<%- include('partials/head', { title: typeof title !== 'undefined' ? title : 'Lỗi - CineFlix Pro', page: typeof page !== 'undefined' ? page : '' }) %>
+<div class="px-4 text-center py-24 fade-in">
+    <p class="text-7xl font-black text-brand-500 mb-4"><%= code %></p>
+    <p class="text-slate-300 mb-8"><%= message %></p>
+    <a href="/" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-brand-600 to-rose-500 text-white font-bold">Về trang chủ</a>
+</div>
+<%- include('partials/foot') %>

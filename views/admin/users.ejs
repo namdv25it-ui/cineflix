@@ -1,0 +1,30 @@
+<%- include('../partials/head') %>
+<div class="px-3 sm:px-4 lg:px-12 fade-in">
+    <div class="max-w-7xl mx-auto">
+        <%- include('_tabs') %>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div><h1 class="text-2xl sm:text-3xl font-extrabold text-white">Người dùng</h1><p class="text-slate-400 text-sm">Phân quyền và quản lý tài khoản thành viên.</p></div>
+            <form method="get" action="/admin/users" class="relative"><input name="q" value="<%= q %>" maxlength="100" placeholder="Tìm tên hoặc email..." class="input pl-10 w-full sm:w-72"><i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i></form>
+        </div>
+        <div class="glass-panel rounded-3xl p-3 sm:p-5"><div class="table-wrap">
+            <table class="w-full text-sm text-left min-w-[720px]">
+                <thead class="text-slate-400 text-xs uppercase border-b border-slate-700"><tr><th class="p-3">ID</th><th class="p-3">Họ tên</th><th class="p-3">Email</th><th class="p-3">Quyền</th><th class="p-3">VIP đến</th><th class="p-3">Ngày tạo</th><th class="p-3 text-right">Thao tác</th></tr></thead>
+                <tbody>
+                <% if (!users.length) { %><tr><td colspan="7" class="p-6 text-center text-slate-400">Không có người dùng phù hợp.</td></tr><% } %>
+                <% users.forEach(function (u) { %>
+                    <tr class="border-b border-slate-800/70 hover:bg-slate-800/30" data-row="<%= u.id %>">
+                        <td class="p-3 text-slate-400"><%= u.id %></td>
+                        <td class="p-3 font-semibold text-white"><%= u.name %></td>
+                        <td class="p-3 text-slate-300"><%= u.email %></td>
+                        <td class="p-3"><select class="input !py-1.5 !w-28 role-select" data-id="<%= u.id %>" <%= u.id === user.id ? 'disabled' : '' %>><option value="user" <%= u.role === 'user' ? 'selected' : '' %>>user</option><option value="admin" <%= u.role === 'admin' ? 'selected' : '' %>>admin</option></select></td>
+                        <td class="p-3 text-slate-300"><%= u.vip_until ? u.vip_until : '—' %></td>
+                        <td class="p-3 text-slate-300"><%= u.created_text %></td>
+                        <td class="p-3 text-right"><% if (u.id !== user.id) { %><button data-del-user="<%= u.id %>" data-name="<%= u.name %>" class="px-3 py-1.5 rounded-lg bg-brand-700 text-white text-xs font-semibold hover:bg-brand-600"><i class="fa-solid fa-trash"></i> Xóa</button><% } else { %><span class="text-xs text-slate-500">Bạn</span><% } %></td>
+                    </tr>
+                <% }) %>
+                </tbody>
+            </table>
+        </div></div>
+    </div>
+</div>
+<%- include('../partials/foot', { scripts: ['admin-manage'] }) %>

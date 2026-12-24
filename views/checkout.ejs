@@ -1,0 +1,41 @@
+<%- include('partials/head') %>
+<% const labels = { momo: ['Ví MoMo', 'fa-wallet'], bank: ['Chuyển khoản ngân hàng', 'fa-building-columns'], card: ['Thẻ ATM / Visa', 'fa-credit-card'] }; %>
+<div class="px-3 sm:px-4 lg:px-12 fade-in" id="checkoutPage" data-plan="<%= plan.id %>" data-price="<%= plan.price %>">
+    <div class="max-w-4xl mx-auto">
+        <a href="/pricing" class="text-slate-300 hover:text-white text-sm font-semibold"><i class="fa-solid fa-arrow-left mr-2"></i>Chọn gói khác</a>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white my-5">Thanh toán</h1>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+            <form id="checkoutForm" class="glass-panel rounded-3xl p-5 sm:p-8 md:col-span-3 flex flex-col gap-6" novalidate>
+                <div>
+                    <h2 class="font-bold text-white mb-3">1. Phương thức thanh toán</h2>
+                    <div class="flex flex-col gap-3">
+                        <% methods.forEach(function (m, i) { %>
+                        <label class="flex items-center gap-3 p-4 rounded-2xl border border-slate-700 bg-dark-800/60 cursor-pointer has-[:checked]:border-brand-500 has-[:checked]:bg-brand-900/20">
+                            <input type="radio" name="method" value="<%= m %>" class="accent-rose-600 w-4 h-4" <%= i === 0 ? 'checked' : '' %>>
+                            <i class="fa-solid <%= labels[m][1] %> text-brand-500 w-5 text-center"></i><span class="text-sm font-semibold text-white"><%= labels[m][0] %></span>
+                        </label>
+                        <% }) %>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="font-bold text-white mb-3">2. Mã giảm giá</h2>
+                    <div class="flex gap-2">
+                        <input name="coupon" id="couponInput" class="input uppercase" maxlength="30" placeholder="Ví dụ: WELCOME10" autocomplete="off">
+                        <button type="button" id="couponBtn" class="px-5 rounded-xl bg-slate-700 text-white text-sm font-semibold hover:bg-slate-600 shrink-0">Áp dụng</button>
+                    </div>
+                    <p id="couponMsg" class="text-xs mt-2 min-h-[1rem]"></p>
+                </div>
+                <button type="submit" id="payBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-rose-500 text-white font-bold text-sm shadow-lg shadow-brand-500/30 hover:scale-[1.01] transition-all">Tạo đơn hàng</button>
+            </form>
+
+            <aside class="glass-panel rounded-3xl p-5 sm:p-6 md:col-span-2 h-fit flex flex-col gap-3">
+                <h2 class="font-bold text-white">Tóm tắt đơn hàng</h2>
+                <div class="flex justify-between text-sm"><span class="text-slate-300"><%= plan.name %></span><span class="text-white font-semibold"><%= money(plan.price) %></span></div>
+                <div class="flex justify-between text-sm"><span class="text-slate-400">Giảm giá</span><span id="discountText" class="text-emerald-400 font-semibold">-0đ</span></div>
+                <div class="border-t border-slate-700 pt-3 flex justify-between items-center"><span class="text-white font-bold">Tổng cộng</span><span id="totalText" class="text-xl font-extrabold text-white"><%= money(plan.price) %></span></div>
+                <p class="text-[11px] text-slate-500">Hạn VIP <%= plan.months %> tháng, cộng nối tiếp nếu bạn đang có VIP.</p>
+            </aside>
+        </div>
+    </div>
+</div>
+<%- include('partials/foot', { scripts: ['checkout'] }) %>

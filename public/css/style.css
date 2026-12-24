@@ -1,0 +1,63 @@
+/* CineFlix Pro - CSS tùy chỉnh (bổ sung cho Tailwind). Responsive: xem các @media cuối file. */
+:root { --brand: #e11d48; --bg: #090d16; --panel: rgba(15, 23, 42, .72); }
+html { scroll-behavior: smooth; }
+body { background: radial-gradient(1200px 600px at 80% -10%, rgba(225, 29, 72, .12), transparent), var(--bg); }
+
+.glass-panel { background: var(--panel); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(148, 163, 184, .12); }
+.glass-card { background: rgba(30, 41, 59, .55); border: 1px solid rgba(148, 163, 184, .12); transition: transform .3s, border-color .3s, box-shadow .3s; }
+.glass-card:hover { transform: translateY(-4px); border-color: rgba(225, 29, 72, .5); box-shadow: 0 12px 30px rgba(225, 29, 72, .15); }
+.text-glow { text-shadow: 0 2px 24px rgba(0, 0, 0, .6); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+#header.scrolled .glass-panel { background: rgba(9, 13, 22, .92); }
+.nav-link.active { color: var(--brand); }
+.fade-in { animation: fadeIn .35s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Form: báo lỗi validate */
+.field-error { color: #fda4af; font-size: .75rem; margin-top: .25rem; }
+input.invalid, textarea.invalid, select.invalid { border-color: #f43f5e !important; }
+.input { background: #0f172a; border: 1px solid #334155; border-radius: .75rem; padding: .7rem 1rem; font-size: .875rem; color: #e2e8f0; width: 100%; }
+.input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+
+/* Gợi ý tìm kiếm */
+.suggest-box { position: absolute; top: calc(100% + 8px); left: 0; right: 0; min-width: 280px; z-index: 60; border-radius: 1rem; overflow: hidden; }
+.suggest-item { display: flex; gap: .75rem; align-items: center; padding: .6rem .8rem; cursor: pointer; }
+.suggest-item:hover { background: rgba(225, 29, 72, .15); }
+
+/* Trình phát video */
+#playerBox:fullscreen { border-radius: 0; }
+#playerBox:fullscreen video { object-fit: contain; }
+.player-controls { opacity: 0; transition: opacity .3s; }
+#playerBox:hover .player-controls, #playerBox.paused .player-controls { opacity: 1; }
+
+/* Bảng quản trị cuộn ngang trên màn nhỏ */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767px) {
+  main { padding-top: 5.5rem !important; }
+  .player-controls { opacity: 1; padding: .6rem !important; }
+  .suggest-box { position: fixed; left: 1rem; right: 1rem; top: 5.5rem; }
+}
+@media (max-width: 480px) {
+  #toast { left: 1rem; right: 1rem; bottom: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* Sửa menu bị rớt dòng + bị che nội dung */
+#header nav a,
+#header #authArea a,
+#header #authArea button,
+#header #authArea span {
+  white-space: nowrap;
+}
+#header nav { gap: 1rem; }
+@media (max-width: 1279px) {
+  #header #searchForm { display: none; }
+}
+
+main { padding-top: 7.5rem !important; }
+@media (max-width: 767px) { main { padding-top: 6rem !important; } }

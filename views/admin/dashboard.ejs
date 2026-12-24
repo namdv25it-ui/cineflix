@@ -1,0 +1,60 @@
+<%- include('../partials/head') %>
+<div class="px-3 sm:px-4 lg:px-12 fade-in">
+    <div class="max-w-7xl mx-auto">
+        <%- include('_tabs') %>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-6">Tổng quan hệ thống</h1>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <% [['Doanh thu', money(stats.revenue), 'fa-sack-dollar', 'text-emerald-400'],
+                ['Đơn đã thanh toán', stats.paidOrders, 'fa-receipt', 'text-sky-400'],
+                ['VIP đang hoạt động', stats.activeVip, 'fa-crown', 'text-amber-400'],
+                ['Thành viên', stats.users, 'fa-users', 'text-violet-400'],
+                ['Phim', stats.movies, 'fa-film', 'text-rose-400'],
+                ['Tổng lượt xem', stats.views.toLocaleString('vi-VN'), 'fa-eye', 'text-cyan-400'],
+                ['Đánh giá', stats.reviews, 'fa-comments', 'text-orange-400']].forEach(function (c) { %>
+            <div class="glass-panel rounded-2xl p-4 sm:p-5">
+                <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase"><span><%= c[0] %></span><i class="fa-solid <%= c[2] %> <%= c[3] %>"></i></div>
+                <p class="text-xl sm:text-2xl font-extrabold text-white mt-2 break-words"><%= c[1] %></p>
+            </div>
+            <% }) %>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <div class="glass-panel rounded-3xl p-5 lg:col-span-2">
+                <h3 class="text-lg font-bold text-white mb-4">Doanh thu 6 tháng gần nhất (VNĐ)</h3>
+                <div class="relative h-64"><canvas id="revChart" aria-label="Biểu đồ doanh thu"></canvas></div>
+            </div>
+            <div class="glass-panel rounded-3xl p-5">
+                <h3 class="text-lg font-bold text-white mb-4">Lượt xem theo thể loại</h3>
+                <div class="relative h-64"><canvas id="catChart" aria-label="Biểu đồ lượt xem theo thể loại"></canvas></div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-panel rounded-3xl p-5">
+                <h3 class="text-lg font-bold text-white mb-4">Top phim xem nhiều</h3>
+                <ol class="flex flex-col gap-3">
+                    <% top.forEach(function (m, i) { %>
+                    <li class="flex items-center gap-3"><span class="w-7 text-center font-black text-brand-500"><%= i + 1 %></span>
+                        <img src="<%= m.poster %>" alt="" class="w-9 h-12 object-cover rounded">
+                        <a href="/movies/<%= m.id %>" class="flex-1 text-sm font-semibold text-white hover:text-brand-500 line-clamp-1"><%= m.title %></a>
+                        <span class="text-xs text-slate-400"><i class="fa-solid fa-eye mr-1"></i><%= m.views.toLocaleString('vi-VN') %></span></li>
+                    <% }) %>
+                </ol>
+            </div>
+            <div class="glass-panel rounded-3xl p-5">
+                <div class="flex items-center justify-between mb-4"><h3 class="text-lg font-bold text-white">Đơn hàng mới</h3><a href="/admin/orders" class="text-xs font-semibold text-brand-500">Xem tất cả</a></div>
+                <% if (!recent.length) { %><p class="text-slate-400 text-sm">Chưa có đơn hàng nào.</p><% } %>
+                <ul class="flex flex-col gap-3">
+                    <% recent.forEach(function (o) { %>
+                    <li class="flex items-center justify-between gap-3 text-sm"><div class="min-w-0"><p class="font-semibold text-white truncate"><%= o.user_name %> · <%= o.plan_name %></p><p class="text-xs text-slate-400"><%= o.code %> · <%= o.created_text %></p></div>
+                        <div class="text-right shrink-0"><p class="font-bold text-white"><%= money(o.amount) %></p><%- include('_status', { s: o.status }) %></div></li>
+                    <% }) %>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>window.DASH = <%- JSON.stringify({ revenue: revenue, cats: byCategory.map(function (c) { return { label: Movie.CATEGORY_VI[c.category] || c.category, total: c.total }; }) }).replace(/</g, '\\u003c') %>;</script>
+<%- include('../partials/foot', { scripts: ['admin-dashboard'] }) %>

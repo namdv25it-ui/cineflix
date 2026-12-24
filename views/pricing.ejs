@@ -1,0 +1,45 @@
+<%- include('partials/head') %>
+<div class="px-3 sm:px-4 lg:px-12 fade-in">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-400 text-xs font-bold uppercase tracking-wider mb-4"><i class="fa-solid fa-crown mr-1"></i>CineFlix VIP</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white mb-3">Xem phim không giới hạn</h1>
+            <p class="text-slate-400 max-w-2xl mx-auto">Mở khóa toàn bộ kho phim VIP, xem tiếp từ nơi đang dừng trên mọi thiết bị. Thanh toán một lần, không tự động gia hạn.</p>
+            <% if (user && user.vipUntil) { %><p class="mt-4 text-emerald-400 font-semibold text-sm"><i class="fa-solid fa-circle-check mr-1"></i>Gói VIP của bạn còn hiệu lực đến <%= user.vipUntil %> — mua thêm sẽ được cộng nối tiếp.</p><% } %>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <% plans.forEach(function (p) { const best = p.months === 6; const perMonth = Math.round(p.price / p.months); %>
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 flex flex-col gap-4 relative <%= best ? 'border-2 !border-amber-500/70 md:-translate-y-3' : '' %>">
+                <% if (best) { %><span class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-500 text-dark-900 text-xs font-extrabold">PHỔ BIẾN NHẤT</span><% } %>
+                <h2 class="text-xl font-bold text-white"><%= p.name %></h2>
+                <p class="text-slate-400 text-sm min-h-[40px]"><%= p.description %></p>
+                <div><span class="text-3xl sm:text-4xl font-extrabold text-white"><%= money(p.price) %></span></div>
+                <p class="text-xs text-slate-400">≈ <%= money(perMonth) %> / tháng</p>
+                <ul class="flex flex-col gap-2 text-sm text-slate-300 my-2">
+                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Xem toàn bộ phim VIP</li>
+                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Xem tiếp trên mọi thiết bị</li>
+                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Hạn dùng <%= p.months %> tháng</li>
+                    <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Áp dụng mã giảm giá</li>
+                </ul>
+                <% if (user) { %>
+                <a href="/checkout/<%= p.id %>" class="mt-auto text-center px-6 py-3 rounded-2xl font-bold text-sm <%= best ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-dark-900' : 'bg-gradient-to-r from-brand-600 to-rose-500 text-white' %> hover:scale-[1.02] transition-all">Mua gói này</a>
+                <% } else { %>
+                <button data-auth="login" class="mt-auto px-6 py-3 rounded-2xl font-bold text-sm bg-slate-800 text-white hover:bg-slate-700">Đăng nhập để mua</button>
+                <% } %>
+            </div>
+            <% }) %>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-6 sm:p-8">
+            <h3 class="text-lg font-bold text-white mb-4">Câu hỏi thường gặp</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                <div><p class="font-semibold text-white mb-1">Thanh toán như thế nào?</p><p class="text-slate-400">Chọn gói, chọn MoMo / chuyển khoản / thẻ rồi xác nhận. Đây là cổng thanh toán mô phỏng phục vụ đồ án.</p></div>
+                <div><p class="font-semibold text-white mb-1">Mua thêm khi còn hạn thì sao?</p><p class="text-slate-400">Thời hạn mới được cộng nối tiếp vào ngày hết hạn hiện tại, bạn không bị mất ngày nào.</p></div>
+                <div><p class="font-semibold text-white mb-1">Có mã giảm giá không?</p><p class="text-slate-400">Có. Nhập mã ở bước thanh toán, hệ thống tự tính lại số tiền.</p></div>
+                <div><p class="font-semibold text-white mb-1">Xem phim VIP ở đâu?</p><p class="text-slate-400">Vào <a class="text-brand-500 hover:underline" href="/movies?filter=vip">danh sách phim VIP</a> (có biểu tượng vương miện).</p></div>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('partials/foot') %>

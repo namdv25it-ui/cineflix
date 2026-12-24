@@ -1,0 +1,16 @@
+<a href="/movies/<%= m.id %>" class="glass-card rounded-2xl overflow-hidden group flex flex-col fade-in">
+    <div class="relative aspect-[2/3] overflow-hidden">
+        <img src="<%= m.poster %>" alt="<%= m.title %>" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-transparent to-transparent opacity-80"></div>
+        <% if (m.isVip) { %><span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-amber-500 text-dark-900 text-[10px] font-extrabold shadow-md"><i class="fa-solid fa-crown"></i> VIP</span><% } %>
+        <% if (m.badge) { %><span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-brand-600 text-white text-[10px] font-bold uppercase shadow-md"><%= m.badge %></span><% } %>
+        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs font-bold text-white">
+            <span class="flex items-center gap-1 bg-dark-800/80 backdrop-blur-md px-2 py-1 rounded-md text-amber-400"><i class="fa-solid fa-star"></i> <%= m.rating %></span>
+            <span class="bg-slate-800/80 backdrop-blur-md px-2 py-1 rounded-md text-slate-300"><%= m.year %></span>
+        </div>
+    </div>
+    <div class="p-3 sm:p-4 flex flex-col gap-1">
+        <h4 class="font-bold text-white text-sm line-clamp-1 group-hover:text-brand-500 transition-colors"><%= m.title %></h4>
+        <p class="text-xs text-slate-400 line-clamp-1"><%= m.englishTitle %></p>
+    </div>
+</a>

@@ -1,0 +1,64 @@
+<%- include('partials/head') %>
+<% const h = hero[0]; %>
+<div class="fade-in">
+    <section class="px-3 sm:px-4 lg:px-12 mb-10">
+        <div class="max-w-7xl mx-auto rounded-3xl overflow-hidden relative min-h-[440px] md:min-h-[540px] flex items-end shadow-2xl border border-slate-800">
+            <div id="heroBg" class="absolute inset-0 bg-cover bg-center transition-all duration-700" style="background-image:url('<%= h ? h.backdrop : '' %>')"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-dark-900/90 via-dark-900/40 to-transparent"></div>
+            <% if (h) { %>
+            <div class="relative z-10 p-5 sm:p-8 lg:p-14 max-w-2xl flex flex-col items-start gap-3 sm:gap-4">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <span id="heroBadge" class="px-3 py-1 rounded-full bg-brand-600/90 text-white text-xs font-bold uppercase tracking-wider"><%= h.badge || 'Nổi Bật' %></span>
+                    <span class="flex items-center gap-1.5 text-amber-400 font-bold text-sm bg-dark-800/80 px-3 py-1 rounded-full border border-amber-400/30"><i class="fa-solid fa-star"></i><span id="heroRating"><%= h.rating %></span></span>
+                    <span id="heroYear" class="text-slate-300 text-sm font-semibold bg-slate-800/80 px-3 py-1 rounded-full"><%= h.year %></span>
+                </div>
+                <h1 id="heroTitle" class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight text-glow"><%= h.title %></h1>
+                <p id="heroDesc" class="text-slate-300 text-sm md:text-base leading-relaxed line-clamp-3"><%= h.description %></p>
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                    <a id="heroPlay" href="/watch/<%= h.id %>" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-brand-600 to-rose-500 text-white font-bold flex items-center gap-3 shadow-xl shadow-brand-500/30 hover:scale-105 transition-all"><i class="fa-solid fa-play"></i> Xem Ngay</a>
+                    <a id="heroInfo" href="/movies/<%= h.id %>" class="px-6 py-3 rounded-2xl glass-card text-white font-semibold flex items-center gap-2"><i class="fa-solid fa-circle-info text-slate-400"></i> Chi Tiết</a>
+                </div>
+            </div>
+            <div id="heroDots" class="absolute bottom-5 right-5 z-20 flex items-center gap-2"></div>
+            <% } %>
+        </div>
+    </section>
+
+    <section class="px-3 sm:px-4 lg:px-12 mb-8">
+        <div class="max-w-7xl mx-auto overflow-x-auto no-scrollbar pb-2">
+            <div id="catBar" class="flex items-center gap-2.5 min-w-max">
+                <button data-cat="all" class="cat-btn px-5 py-2.5 rounded-xl font-semibold text-sm bg-brand-600 text-white">Tất Cả</button>
+                <% Movie.CATEGORIES.forEach(function (c) { %>
+                <button data-cat="<%= c %>" class="cat-btn px-5 py-2.5 rounded-xl font-semibold text-sm glass-card text-slate-300"><%= Movie.CATEGORY_VI[c] %></button>
+                <% }) %>
+            </div>
+        </div>
+    </section>
+
+    <section class="px-3 sm:px-4 lg:px-12 mb-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3"><div class="w-2 h-7 bg-brand-600 rounded-full"></div><h2 class="text-xl sm:text-2xl font-bold text-white">Phim Thịnh Hành Hôm Nay</h2></div>
+                <a href="/movies?filter=trending" class="text-sm font-semibold text-brand-500 hover:text-rose-400">Xem Thêm <i class="fa-solid fa-chevron-right text-xs"></i></a>
+            </div>
+            <div id="trendingGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+                <% trending.forEach(function (m) { %><%- include('partials/movie-card', { m: m }) %><% }) %>
+            </div>
+        </div>
+    </section>
+
+    <section class="px-3 sm:px-4 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3"><div class="w-2 h-7 bg-brand-600 rounded-full"></div><h2 class="text-xl sm:text-2xl font-bold text-white">Mới Cập Nhật</h2></div>
+                <a href="/movies?filter=latest" class="text-sm font-semibold text-brand-500 hover:text-rose-400">Xem Thêm <i class="fa-solid fa-chevron-right text-xs"></i></a>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+                <% latest.forEach(function (m) { %><%- include('partials/movie-card', { m: m }) %><% }) %>
+            </div>
+        </div>
+    </section>
+</div>
+<script>window.HERO = <%- JSON.stringify(hero).replace(/</g, '\\u003c') %>;</script>
+<%- include('partials/foot', { scripts: ['home'] }) %>

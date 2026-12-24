@@ -1,0 +1,69 @@
+<%- include('partials/head') %>
+<div class="px-3 sm:px-4 lg:px-12 fade-in" id="watchPage" data-movie="<%= movie.id %>" data-ep="<%= ep %>" data-resume="<%= resume %>">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between gap-3 mb-4">
+            <a href="/movies/<%= movie.id %>" class="flex items-center gap-2 text-slate-300 hover:text-white font-semibold text-sm"><i class="fa-solid fa-arrow-left"></i> Quay lại thông tin phim</a>
+            <span class="text-slate-400 text-xs sm:text-sm font-medium text-right line-clamp-1">Đang phát: <%= movie.title %><%= movie.type !== 'movie' ? ' - Tập ' + ep : '' %></span>
+        </div>
+
+        <div id="playerBox" class="paused relative w-full aspect-video bg-black rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-800">
+            <% if (locked) { %>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 gap-4" style="background:linear-gradient(rgba(9,13,22,.88),rgba(9,13,22,.95)),url('<%= movie.backdrop %>') center/cover">
+                <span class="w-16 h-16 rounded-full bg-amber-500 text-dark-900 flex items-center justify-center text-2xl"><i class="fa-solid fa-crown"></i></span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white">Phim dành riêng cho thành viên VIP</h3>
+                <p class="text-slate-300 text-sm max-w-md">Nâng cấp gói VIP để xem <b><%= movie.title %></b> và toàn bộ kho phim VIP không giới hạn.</p>
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <a href="/pricing" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-dark-900 font-bold text-sm">Xem gói VIP</a>
+                    <% if (!user) { %><button data-auth="login" class="px-6 py-3 rounded-2xl glass-card text-white font-semibold text-sm">Đăng nhập</button><% } %>
+                </div>
+            </div>
+            <% } else if (movie.videoUrl) { %>
+            <video id="video" class="w-full h-full object-cover" poster="<%= movie.backdrop %>" preload="metadata" playsinline>
+                <source src="<%= movie.videoUrl %>" type="video/mp4">Trình duyệt của bạn không hỗ trợ thẻ video.
+            </video>
+            <button id="bigPlay" class="absolute inset-0 flex items-center justify-center bg-black/40" aria-label="Phát">
+                <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-600/90 text-white flex items-center justify-center text-2xl shadow-2xl shadow-brand-500/50"><i class="fa-solid fa-play ml-1"></i></span>
+            </button>
+            <div class="player-controls absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-3 sm:p-5 flex flex-col gap-2 sm:gap-3">
+                <div class="flex items-center gap-3">
+                    <span id="curTime" class="text-xs font-semibold text-slate-300 w-10">00:00</span>
+                    <div id="seekBar" class="relative flex-grow h-2 bg-slate-700/60 rounded-full cursor-pointer overflow-hidden"><div id="progress" class="absolute top-0 left-0 bottom-0 bg-brand-500 w-0"></div></div>
+                    <span id="durTime" class="text-xs font-semibold text-slate-300 w-10 text-right">00:00</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3 sm:gap-4 text-white">
+                        <button id="playBtn" class="hover:text-brand-500 text-lg" aria-label="Phát/Dừng"><i class="fa-solid fa-play"></i></button>
+                        <button data-skip="-10" class="hover:text-brand-500 text-sm" title="Lùi 10s"><i class="fa-solid fa-rotate-left"></i></button>
+                        <button data-skip="10" class="hover:text-brand-500 text-sm" title="Tới 10s"><i class="fa-solid fa-rotate-right"></i></button>
+                        <button id="muteBtn" class="hover:text-brand-500 text-lg"><i class="fa-solid fa-volume-high"></i></button>
+                        <input type="range" id="volume" min="0" max="1" step="0.05" value="1" class="w-16 accent-rose-600 hidden sm:block">
+                    </div>
+                    <div class="flex items-center gap-3 text-white">
+                        <select id="speed" class="bg-dark-800/80 border border-slate-700 text-xs rounded-lg px-2 py-1.5">
+                            <option value="0.5">0.5x</option><option value="1" selected>1.0x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2.0x</option>
+                        </select>
+                        <button id="fsBtn" class="hover:text-brand-500 text-lg" aria-label="Toàn màn hình"><i class="fa-solid fa-expand"></i></button>
+                    </div>
+                </div>
+            </div>
+            <% } else { %>
+            <div class="absolute inset-0 flex items-center justify-center text-slate-400 text-center p-6">Phim này chưa có nguồn video.</div>
+            <% } %>
+        </div>
+
+        <div class="mt-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 glass-panel p-5 sm:p-6 rounded-3xl">
+            <div>
+                <h2 class="text-lg sm:text-xl font-bold text-white mb-1"><%= movie.title %><%= movie.type !== 'movie' ? ' - Tập ' + ep : '' %></h2>
+                <p class="text-slate-400 text-sm"><%= movie.englishTitle %> · <%= movie.year %></p>
+            </div>
+            <% if (movie.type !== 'movie') { %>
+            <div class="flex flex-wrap gap-2">
+                <% for (let i = 1; i <= movie.episodes; i++) { %>
+                <a href="/watch/<%= movie.id %>?ep=<%= i %>" class="px-3 py-1.5 rounded-lg <%= i === ep ? 'bg-brand-600 text-white' : 'bg-dark-800 text-slate-300' %> font-bold text-xs hover:bg-brand-500"><%= i %></a>
+                <% } %>
+            </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+<%- include('partials/foot', { scripts: ['watch'] }) %>

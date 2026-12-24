@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<%= csrfToken %>">
+    <title><%= typeof title !== 'undefined' ? title : 'CineFlix Pro' %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: {
+            fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+            colors: { brand: { 50: '#fdf4f6', 500: '#e11d48', 600: '#be123c', 700: '#9f1239', 900: '#881337' },
+                      dark: { 900: '#090d16', 800: '#0f172a', 700: '#1e293b', 600: '#334155' } } } } };
+    </script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-dark-900 text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex flex-col">
+
+<header id="header" class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-4 lg:px-12 py-3 sm:py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3 glass-panel rounded-2xl px-4 sm:px-6 py-3 shadow-2xl">
+        <a href="/" class="flex items-center gap-3 group shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-rose-400 flex items-center justify-center shadow-lg shadow-brand-500/30 group-hover:scale-105 transition-transform">
+                <i class="fa-solid fa-play text-white text-lg"></i>
+            </div>
+            <span class="text-xl sm:text-2xl font-black tracking-wider bg-gradient-to-r from-white via-slate-200 to-rose-400 bg-clip-text text-transparent">CINEFLIX<span class="text-brand-500">PRO</span></span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-medium text-sm text-slate-300">
+            <a href="/" class="hover:text-brand-500 transition-colors nav-link <%= page === 'home' ? 'active' : '' %>">Trang Chủ</a>
+            <a href="/movies" class="hover:text-brand-500 transition-colors nav-link <%= page === 'catalog' ? 'active' : '' %>">Khám Phá</a>
+            <a href="/movies?filter=trending" class="hover:text-brand-500 transition-colors nav-link <%= page === 'trending' ? 'active' : '' %>">Thịnh Hành</a>
+            <a href="/movies?filter=series" class="hover:text-brand-500 transition-colors nav-link <%= page === 'series' ? 'active' : '' %>">Phim Bộ</a>
+            <a href="/movies?filter=anime" class="hover:text-brand-500 transition-colors nav-link <%= page === 'anime' ? 'active' : '' %>">Anime</a>
+            <a href="/pricing" class="text-amber-400 hover:text-amber-300 transition-colors nav-link <%= page === 'pricing' ? 'active' : '' %>"><i class="fa-solid fa-crown mr-1"></i>Gói VIP</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-4">
+            <form id="searchForm" action="/movies" method="get" class="relative hidden sm:block" autocomplete="off">
+                <input type="text" id="searchInput" name="q" placeholder="Tìm phim, diễn viên..." maxlength="100"
+                       class="bg-dark-800/80 border border-slate-700/60 rounded-full py-2 pl-10 pr-4 text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-brand-500 w-44 lg:w-64 transition-all">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                <div id="suggestBox" class="suggest-box glass-panel hidden"></div>
+            </form>
+
+            <div id="authArea" class="hidden md:flex items-center gap-3">
+                <% if (user) { %>
+                    <a href="/account" class="text-sm text-slate-300 max-w-[160px] truncate hover:text-white" title="Tài khoản của tôi"><% if (user.isVip) { %><i class="fa-solid fa-crown text-amber-400 mr-1"></i><% } %><b class="text-white"><%= user.name %></b></a>
+                    <% if (user.role === 'admin') { %><a href="/admin" class="px-3 py-2 text-sm font-semibold text-amber-400 hover:text-amber-300"><i class="fa-solid fa-gear mr-1"></i>Quản trị</a><% } %>
+                    <a href="/favorites" class="px-3 py-2 text-sm font-semibold text-slate-200 hover:text-white"><i class="fa-solid fa-heart text-brand-500 mr-1"></i>Yêu thích</a>
+                    <button id="logoutBtn" class="px-5 py-2 rounded-xl bg-slate-800 text-white font-semibold text-sm hover:bg-slate-700 transition-all">Đăng Xuất</button>
+                <% } else { %>
+                    <button data-auth="login" class="px-4 py-2 text-sm font-semibold text-slate-200 hover:text-white">Đăng Nhập</button>
+                    <button data-auth="register" class="px-5 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-rose-500 text-white font-semibold text-sm shadow-lg shadow-brand-500/25 hover:scale-105 transition-all">Đăng Ký</button>
+                <% } %>
+            </div>
+            <button id="menuBtn" class="md:hidden text-slate-200 p-2 hover:text-brand-500" aria-label="Menu"><i class="fa-solid fa-bars text-xl"></i></button>
+        </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden absolute top-full left-3 right-3 mt-2 glass-panel rounded-2xl p-5 flex flex-col gap-3 shadow-2xl">
+        <form action="/movies" method="get" class="relative w-full">
+            <input type="text" name="q" placeholder="Tìm kiếm phim..." maxlength="100" class="w-full bg-dark-800 border border-slate-700 rounded-full py-2 pl-10 pr-4 text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-brand-500">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+        </form>
+        <a href="/" class="text-slate-200 font-medium py-2 border-b border-slate-800">Trang Chủ</a>
+        <a href="/movies" class="text-slate-200 font-medium py-2 border-b border-slate-800">Khám Phá Phim</a>
+        <a href="/movies?filter=trending" class="text-slate-200 font-medium py-2 border-b border-slate-800">Phim Thịnh Hành</a>
+        <a href="/movies?filter=series" class="text-slate-200 font-medium py-2 border-b border-slate-800">Phim Bộ</a>
+        <a href="/movies?filter=anime" class="text-slate-200 font-medium py-2 border-b border-slate-800">Anime</a>
+        <a href="/pricing" class="text-amber-400 font-medium py-2 border-b border-slate-800"><i class="fa-solid fa-crown mr-1"></i>Gói VIP</a>
+        <% if (user) { %><a href="/account" class="text-slate-200 font-medium py-2 border-b border-slate-800">Tài khoản của tôi</a><% } %>
+        <div class="flex gap-3 pt-2">
+            <% if (user) { %>
+                <a href="/favorites" class="flex-1 text-center py-2 rounded-xl bg-slate-800 text-slate-200 font-medium text-sm">Yêu thích</a>
+                <% if (user.role === 'admin') { %><a href="/admin" class="flex-1 text-center py-2 rounded-xl bg-slate-800 text-amber-400 font-medium text-sm">Quản trị</a><% } %>
+                <button id="logoutBtnM" class="flex-1 py-2 rounded-xl bg-brand-600 text-white font-medium text-sm">Đăng Xuất</button>
+            <% } else { %>
+                <button data-auth="login" class="flex-1 py-2 rounded-xl bg-slate-800 text-slate-200 font-medium text-sm">Đăng Nhập</button>
+                <button data-auth="register" class="flex-1 py-2 rounded-xl bg-brand-600 text-white font-medium text-sm">Đăng Ký</button>
+            <% } %>
+        </div>
+    </div>
+</header>
+
+<main class="flex-grow pt-24 pb-16">

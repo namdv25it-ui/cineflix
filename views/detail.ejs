@@ -1,0 +1,92 @@
+<%- include('partials/head') %>
+<div class="px-3 sm:px-4 lg:px-12 fade-in" id="detailPage" data-movie="<%= movie.id %>" data-fav="<%= isFavorite ? 1 : 0 %>">
+    <div class="max-w-7xl mx-auto">
+        <div class="relative rounded-3xl overflow-hidden mb-8 min-h-[420px] lg:min-h-[500px] flex items-end shadow-2xl border border-slate-800">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('<%= movie.backdrop %>')"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/80 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-dark-900/90 via-transparent to-transparent"></div>
+            <div class="relative z-10 p-5 sm:p-8 lg:p-12 flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-end w-full">
+                <img src="<%= movie.poster %>" alt="<%= movie.title %>" class="w-44 h-64 object-cover rounded-2xl shadow-2xl border border-slate-700 hidden md:block shrink-0">
+                <div class="flex flex-col gap-3">
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                        <% if (movie.isVip) { %><span class="px-3 py-1 rounded-full bg-amber-500 text-dark-900 text-xs font-extrabold uppercase"><i class="fa-solid fa-crown mr-1"></i>VIP</span><% } %>
+                        <% if (movie.badge) { %><span class="px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-bold uppercase"><%= movie.badge %></span><% } %>
+                        <span class="flex items-center gap-1.5 text-amber-400 font-bold text-sm bg-dark-800/90 px-3 py-1 rounded-full border border-amber-400/30"><i class="fa-solid fa-star"></i><%= movie.rating %></span>
+                        <span class="text-slate-300 text-sm font-semibold bg-slate-800/80 px-3 py-1 rounded-full"><%= movie.year %></span>
+                        <% if (movie.duration) { %><span class="text-slate-300 text-sm font-semibold bg-slate-800/80 px-3 py-1 rounded-full"><%= movie.duration %></span><% } %>
+                        <span class="text-slate-300 text-sm bg-slate-800/80 px-3 py-1 rounded-full"><i class="fa-solid fa-eye mr-1"></i><%= movie.views.toLocaleString('vi-VN') %></span>
+                    </div>
+                    <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight text-glow"><%= movie.title %></h1>
+                    <p class="text-slate-400 text-sm"><%= movie.englishTitle %></p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-medium text-slate-300"><%= Movie.CATEGORY_VI[movie.category] %></span>
+                    </div>
+                    <p class="text-slate-300 text-sm md:text-base max-w-3xl leading-relaxed mt-1"><%= movie.description %></p>
+                    <div class="flex flex-wrap items-center gap-3 pt-3">
+                        <a href="/watch/<%= movie.id %>" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-brand-600 to-rose-500 text-white font-bold flex items-center gap-3 shadow-xl shadow-brand-500/30 hover:scale-105 transition-all"><i class="fa-solid fa-play"></i> Xem Phim Ngay</a>
+                        <% if (movie.trailerUrl) { %><a href="<%= movie.trailerUrl %>" target="_blank" rel="noopener" class="px-6 py-3 rounded-2xl glass-card text-white font-semibold flex items-center gap-2"><i class="fa-solid fa-video text-brand-500"></i> Trailer</a><% } %>
+                        <button id="favBtn" class="p-3.5 rounded-2xl glass-card <%= isFavorite ? 'text-brand-500' : 'text-slate-300' %>" title="Yêu thích"><i class="fa-solid fa-heart text-lg"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+            <div class="lg:col-span-2 flex flex-col gap-6 lg:gap-8">
+                <% if (movie.type !== 'movie') { %>
+                <div class="glass-panel p-5 sm:p-6 rounded-3xl">
+                    <h3 class="text-xl font-bold text-white mb-4"><i class="fa-solid fa-list text-brand-500 mr-2"></i>Danh Sách Tập Phim</h3>
+                    <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3">
+                        <% for (let i = 1; i <= movie.episodes; i++) { %>
+                        <a href="/watch/<%= movie.id %>?ep=<%= i %>" class="py-2.5 text-center rounded-xl bg-dark-800 border border-slate-700 text-white font-bold text-sm hover:bg-brand-600 hover:border-brand-500 transition-all"><%= i %></a>
+                        <% } %>
+                    </div>
+                </div>
+                <% } %>
+                <div class="glass-panel p-5 sm:p-6 rounded-3xl">
+                    <h3 class="text-xl font-bold text-white mb-4"><i class="fa-solid fa-users text-brand-500 mr-2"></i>Diễn Viên</h3>
+                    <% if (!movie.cast.length) { %><p class="text-slate-400 text-sm">Chưa có thông tin diễn viên.</p><% } %>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <% movie.cast.forEach(function (c) { %>
+                        <div class="flex items-center gap-3 bg-dark-800/50 p-2.5 rounded-xl border border-slate-700/50">
+                            <% if (c.img) { %><img src="<%= c.img %>" alt="<%= c.name %>" loading="lazy" class="w-12 h-12 object-cover rounded-lg"><% } %>
+                            <div><h5 class="text-xs font-bold text-white line-clamp-1"><%= c.name %></h5><p class="text-[11px] text-slate-400 line-clamp-1"><%= c.role %></p></div>
+                        </div>
+                        <% }) %>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel p-5 sm:p-6 rounded-3xl flex flex-col gap-5 h-fit">
+                <h3 class="text-xl font-bold text-white"><i class="fa-solid fa-comments text-brand-500 mr-2"></i>Đánh Giá & Bình Luận</h3>
+                <form id="reviewForm" class="flex flex-col gap-3" novalidate>
+                    <textarea id="reviewInput" name="comment" rows="3" maxlength="1000" placeholder="Viết cảm nghĩ của bạn về phim..." class="input"></textarea>
+                    <div class="flex items-center justify-between gap-3">
+                        <div id="reviewStars" class="flex items-center gap-1 text-lg" data-rating="5"></div>
+                        <button type="submit" class="px-5 py-2 rounded-xl bg-brand-600 text-white font-semibold text-sm hover:bg-brand-500">Gửi</button>
+                    </div>
+                </form>
+                <div id="reviewsList" class="flex flex-col gap-4 max-h-[420px] overflow-y-auto pr-1">
+                    <% if (!reviews.length) { %><p class="text-slate-400 text-sm">Chưa có đánh giá nào. Hãy là người đầu tiên!</p><% } %>
+                    <% reviews.forEach(function (r) { %>
+                    <div class="bg-dark-800/60 p-4 rounded-2xl border border-slate-700/50 flex flex-col gap-2">
+                        <div class="flex items-center justify-between"><span class="font-bold text-white text-sm"><%= r.name %></span><span class="text-xs text-slate-400 time-ago" data-ts="<%= r.ts %>"></span></div>
+                        <div class="text-amber-400 text-xs"><%- '<i class="fa-solid fa-star"></i>'.repeat(r.rating) %></div>
+                        <p class="text-slate-300 text-sm break-words"><%= r.comment %></p>
+                    </div>
+                    <% }) %>
+                </div>
+            </div>
+        </div>
+
+        <% if (related.length) { %>
+        <section class="mt-10">
+            <div class="flex items-center gap-3 mb-5"><div class="w-2 h-7 bg-brand-600 rounded-full"></div><h2 class="text-xl sm:text-2xl font-bold text-white">Có Thể Bạn Cũng Thích</h2></div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+                <% related.forEach(function (m) { %><%- include('partials/movie-card', { m: m }) %><% }) %>
+            </div>
+        </section>
+        <% } %>
+    </div>
+</div>
+<%- include('partials/foot', { scripts: ['detail'] }) %>

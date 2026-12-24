@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<div class="px-3 sm:px-4 lg:px-12 fade-in">
+    <div class="max-w-7xl mx-auto">
+        <%- include('_tabs') %>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">Kiểm duyệt đánh giá</h1>
+        <p class="text-slate-400 text-sm mb-6">100 đánh giá mới nhất. Xóa các bình luận vi phạm.</p>
+        <div class="glass-panel rounded-3xl p-3 sm:p-5"><div class="table-wrap">
+            <table class="w-full text-sm text-left min-w-[720px]">
+                <thead class="text-slate-400 text-xs uppercase border-b border-slate-700"><tr><th class="p-3">Người dùng</th><th class="p-3">Phim</th><th class="p-3">Điểm</th><th class="p-3">Nội dung</th><th class="p-3">Thời gian</th><th class="p-3 text-right">Thao tác</th></tr></thead>
+                <tbody>
+                <% if (!reviews.length) { %><tr><td colspan="6" class="p-6 text-center text-slate-400">Chưa có đánh giá nào.</td></tr><% } %>
+                <% reviews.forEach(function (r) { %>
+                    <tr class="border-b border-slate-800/70 hover:bg-slate-800/30" data-row="r<%= r.id %>">
+                        <td class="p-3 font-semibold text-white"><%= r.user_name %></td>
+                        <td class="p-3"><a href="/movies/<%= r.movie_id %>" class="text-slate-300 hover:text-brand-500"><%= r.movie_title %></a></td>
+                        <td class="p-3 text-amber-400 whitespace-nowrap"><%= r.rating %> <i class="fa-solid fa-star text-xs"></i></td>
+                        <td class="p-3 text-slate-300 max-w-md break-words"><%= r.comment %></td>
+                        <td class="p-3 text-slate-400 text-xs whitespace-nowrap"><%= r.created_text %></td>
+                        <td class="p-3 text-right"><button data-del-review="<%= r.id %>" class="px-3 py-1.5 rounded-lg bg-brand-700 text-white text-xs font-semibold hover:bg-brand-600"><i class="fa-solid fa-trash"></i> Xóa</button></td>
+                    </tr>
+                <% }) %>
+                </tbody>
+            </table>
+        </div></div>
+    </div>
+</div>
+<%- include('../partials/foot', { scripts: ['admin-manage'] }) %>

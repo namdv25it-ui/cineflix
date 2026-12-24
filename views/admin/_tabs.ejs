@@ -1,0 +1,6 @@
+<% const tabs = [['dashboard','/admin','fa-chart-line','Tổng quan'],['movies','/admin/movies','fa-film','Phim'],['users','/admin/users','fa-users','Người dùng'],['orders','/admin/orders','fa-receipt','Đơn hàng'],['reviews','/admin/reviews','fa-comments','Đánh giá']]; %>
+<nav class="flex gap-2 overflow-x-auto no-scrollbar mb-6 pb-1" aria-label="Quản trị">
+    <% tabs.forEach(function (t) { %>
+    <a href="<%= t[1] %>" class="shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold <%= tab === t[0] ? 'bg-brand-600 text-white' : 'glass-card text-slate-300' %>"><i class="fa-solid <%= t[2] %> mr-2"></i><%= t[3] %></a>
+    <% }) %>
+</nav>

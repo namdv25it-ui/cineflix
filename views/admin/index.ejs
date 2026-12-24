@@ -1,0 +1,36 @@
+<%- include('../partials/head') %>
+<div class="px-3 sm:px-4 lg:px-12 fade-in">
+    <div class="max-w-7xl mx-auto">
+        <%- include('_tabs') %>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div><h1 class="text-2xl sm:text-3xl font-extrabold text-white">Quản trị phim</h1><p class="text-slate-400 text-sm">Thêm, sửa, xóa phim trong cơ sở dữ liệu.</p></div>
+            <a href="/admin/movies/new" class="px-5 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-rose-500 text-white font-bold text-sm text-center"><i class="fa-solid fa-plus mr-2"></i>Thêm phim mới</a>
+        </div>
+        <div class="glass-panel rounded-3xl p-3 sm:p-5">
+            <div class="table-wrap">
+                <table class="w-full text-sm text-left min-w-[640px]">
+                    <thead class="text-slate-400 text-xs uppercase border-b border-slate-700">
+                        <tr><th class="p-3">Poster</th><th class="p-3">Tên phim</th><th class="p-3">Thể loại</th><th class="p-3">Loại</th><th class="p-3">Năm</th><th class="p-3">Lượt xem</th><th class="p-3 text-right">Thao tác</th></tr>
+                    </thead>
+                    <tbody>
+                    <% movies.forEach(function (m) { %>
+                        <tr class="border-b border-slate-800/70 hover:bg-slate-800/30" data-row="<%= m.id %>">
+                            <td class="p-3"><img src="<%= m.poster %>" alt="" class="w-10 h-14 object-cover rounded-md"></td>
+                            <td class="p-3 font-semibold text-white"><%= m.title %><% if (m.isFeatured) { %> <i class="fa-solid fa-star text-amber-400 text-xs" title="Nổi bật"></i><% } %><% if (m.isVip) { %> <span class="ml-1 px-1.5 py-0.5 rounded bg-amber-500 text-dark-900 text-[10px] font-extrabold">VIP</span><% } %><div class="text-xs text-slate-400 font-normal"><%= m.englishTitle %></div></td>
+                            <td class="p-3 text-slate-300"><%= Movie.CATEGORY_VI[m.category] %></td>
+                            <td class="p-3 text-slate-300"><%= m.type %></td>
+                            <td class="p-3 text-slate-300"><%= m.year %></td>
+                            <td class="p-3 text-slate-300"><%= m.views %></td>
+                            <td class="p-3 text-right whitespace-nowrap">
+                                <a href="/admin/movies/<%= m.id %>/edit" class="px-3 py-1.5 rounded-lg bg-slate-700 text-white text-xs font-semibold hover:bg-slate-600"><i class="fa-solid fa-pen"></i> Sửa</a>
+                                <button data-del="<%= m.id %>" data-title="<%= m.title %>" class="px-3 py-1.5 rounded-lg bg-brand-700 text-white text-xs font-semibold hover:bg-brand-600"><i class="fa-solid fa-trash"></i> Xóa</button>
+                            </td>
+                        </tr>
+                    <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('../partials/foot', { scripts: ['admin'] }) %>

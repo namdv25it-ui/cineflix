@@ -1,0 +1,15 @@
+<% if (!movies.length) { %>
+    <p class="text-center text-slate-400 py-16">Không tìm thấy phim phù hợp.</p>
+<% } else { %>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6">
+        <% movies.forEach(function (m) { %><%- include('movie-card', { m: m }) %><% }) %>
+    </div>
+    <% if (pages > 1) { %>
+    <div class="flex flex-wrap items-center justify-center gap-2 mt-10" id="pager">
+        <% for (let i = 1; i <= pages; i++) { %>
+            <button data-page="<%= i %>" class="w-10 h-10 rounded-xl font-bold text-sm <%= i === page ? 'bg-brand-600 text-white' : 'glass-card text-slate-300' %>"><%= i %></button>
+        <% } %>
+    </div>
+    <% } %>
+    <p class="text-center text-xs text-slate-500 mt-4">Tổng <%= total %> phim</p>
+<% } %>
